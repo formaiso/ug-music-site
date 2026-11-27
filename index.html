@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UG Music Platform</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Boldonse&family=Genos:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       1. НАСТРОЙКА ЦВЕТОВ И ШРИФТОВ
+       ========================================================= */
+    :root {
+      /* Основные цвета сайта */
+      --bg-color: #0b0b0e;          /* Цвет фона сайта */
+      --card-bg: #2a1d41;           /* Цвет карточек */
+      --accent-color: #9578c3;      /* Главный яркий цвет (кнопки, акценты) */
+      --text-color: #ffffff;        /* Цвет главного текста */
+      --text-muted: #4b4b90;        /* Цвет второстепенного текста */
+      
+      /* Шрифты */
+      --font-main: 'Genos', sans-serif;       /* Шрифт для обычного текста */
+      --font-heading: 'Boldonse', sans-serif; /* Твой новый шрифт Boldonse */
+    }
+
+    /* Базовые сбросы */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-main);
+      line-height: 1.6;
+    }
+
+    /* Все заголовки теперь используют шрифт Boldonse */
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* =========================================================
+       2. ШАПКА СAЙТА (HEADER)
+       ========================================================= */
+   .nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+    .logo {
+      font-size: 1.6rem;
+      font-family: var(--font-heading);
+    }
+
+    .logo span {
+      color: var(--accent-color);
+    }
+
+    .nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-color);
+    }
+
+    /* =========================================================
+       3. ГЛАВНЫЙ БАННЕР (HOME / HERO)
+       ========================================================= */
+    .home-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 40px;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .hero-tag {
+      background: var(--accent-color);
+      color: #000;
+      font-size: 0.8rem;
+      font-family: var(--font-heading);
+      padding: 4px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    .hero-title {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+      line-height: 1.1;
+    }
+
+    .hero-description {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+    }
+
+    .hero-image-box img {
+      width: 100%;
+      max-width: 450px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    /* =========================================================
+       4. ОСНОВНОЙ КОНТЕНТ (MAIN)
+       ========================================================= */
+    .main-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 40px 60px 40px;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--accent-color);
+      padding-left: 12px;
+    }
+
+    /* Кнопки Категорий */
+    .categories-list {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .category-btn {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-color);
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .category-btn.active, .category-btn:hover {
+      background: var(--accent-color);
+      color: #000;
+      border-color: var(--accent-color);
+    }
+
+    /* Сетка Треков (Хиты Дня) */
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .track-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .track-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-color);
+    }
+
+    .track-cover {
+      width: 100%;
+      aspect-ratio: 1/1;
+      border-radius: 8px;
+      object-fit: cover;
+      margin-bottom: 12px;
+    }
+
+    .track-title {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .track-artist {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .play-btn {
+      width: 100%;
+      padding: 8px 0;
+      background: transparent;
+      border: 1px solid var(--accent-color);
+      color: var(--accent-color);
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .play-btn:hover {
+      background: var(--accent-color);
+      color: #000;
+    }
+
+    /* =========================================================
+       5. ПОДВАЛ (FOOTER)
+       ========================================================= */
+    .footer {
+      background-color: #070709;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 30px 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer p {
+      margin-bottom: 8px;
+    }
+
+    /* Адаптивность для мобильных */
+    @media (max-width: 600px) {
+      .home-hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .header, .home-hero, .main-content {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА (HEADER) -->
+  <header class="header">
+    <div class="logo">UNDERGROUND<span>VAULT</span></div>
+    
+    <ul class="nav-links">
+      <li><a href="#home">Главная</a></li>
+      <li><a href="#categories">Категории</a></li>
+      <li><a href="#hits">Хиты Дня</a></li>
+    </ul>
+  </header>
+
+  <!-- ПРИВЕТСТВЕННЫЙ БЛОК (HOME / HERO) -->
+  <section class="home-hero" id="home">
+    <div class="hero-text">
+      <span class="hero-tag">SOUNDS FRESH</span>
+      <h1 class="hero-title">АНДЕРГРАУНД ХИТЫ ДНЯ</h1>
+      <p class="hero-description">
+        Эксклюзивная подборка треков от новых артистов, Bleood, Osamason, Playboi Carti и рэйдж-сцены. NO MAINSTREAM
+      </p>
+    </div>
+
+    <div class="hero-image-box">
+      <img src="https://i.ytimg.com/vi/nASrOb3fSos/sddefault.jpg" alt="Underground Music playboi carti aka king vamp and osamason">
+    </div>
+  </section>
+<section class="features" id="features">
+  <h2 class="features-title">Почему UG Music</h2>
+  <p class="features-subtitle">Площадка для тех, кто делает музыку вне мейнстрима</p>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">🎧</span>
+      <h3>Свежие треки</h3>
+      <p>Новые релизы андеграунд-артистов каждый день.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🎤</span>
+      <h3>Для артистов</h3>
+      <p>Загружайте свою музыку и находите слушателей.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🔥</span>
+      <h3>Своё комьюнити</h3>
+      <p>Общайтесь, делитесь находками и собирайте плейлисты.</p>
+    </div>
+  </div>
+</section>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ (MAIN) -->
+  <main class="main-content">
+
+    <!-- Раздел Категорий -->
+    <section id="categories">
+      <h2 class="section-title">Категории</h2>
+      
+      <div class="categories-list">
+        <button class="category-btn active">All</button>
+        <button class="category-btn">Underground</button>
+        <button class="category-btn">Opium / Rage</button>
+        <button class="category-btn">Pluggnb</button>
+        <button class="category-btn">New Wave</button>
+      </div>
+    </section>
+
+    <!-- Раздел Хиты Дня -->
+    <section id="hits">
+      <h2 class="section-title">Хиты Дня (Underground Only)</h2>
+
+      <div class="tracks-grid">
+
+        <!-- ТРЕК 1 -->
+        <div class="track-card">
+          <img class="track-cover" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB9YMGfrUmCZPgqJ64a3BSYnh8Wqv3vZiJ4MjujmOGySfVQp-7rH9ILiU&s=10" alt="Song Cover">
+          <div class="track-title">Kills</div>
+          <div class="track-artist" style="font-size: 24px;">OsamaSon</div>
+          <iframe
+  src="https://open.spotify.com/embed/track/77ipBv6VTnz7UewTIVScho"
+  width="100%" height="80" frameborder="0" loading="lazy"
+  allow="autoplay; clipboard-write; encrypted-media"
+  style="border-radius:8px;"></iframe>
+        </div>
+
+        <!-- ТРЕК 2 -->
+        <div class="track-card">
+          <img class="track-cover" src="https://i.scdn.co/image/ab67616d00001e02f2f43b8281abb0a1248e08ab" alt="Song Cover">
+          <div class="track-title">Skin</div>
+          <div class="track-artist" style="font-size: 24px;">kllhhr</div>
+                  <iframe
+  src="https://open.spotify.com/embed/track/1EBf1smiS0NphUDjJ5JLpN"
+  width="100%" height="80" frameborder="0" loading="lazy"
+  allow="autoplay; clipboard-write; encrypted-media"
+  style="border-radius:8px;"></iframe>
+        </div>
+
+        <!-- ТРЕК 3 -->
+        <div class="track-card">
+          <img class="track-cover" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQESvp6hJhMt8NbRXQqFUOnNSYIWiTvg-dNpo-vB7WAL48cU-7a7-C7UIB_&s=10" alt="Song Cover">
+          <div class="track-title">U Kan Do It Too</div>
+          <div class="track-artist" style="font-size: 24px;">Playboi Carti</div>
+          <iframe
+  src="https://open.spotify.com/embed/track/1TLL5Ulk7qOV8XBdvQiNXr"
+  width="100%" height="80" frameborder="0" loading="lazy"
+  allow="autoplay; clipboard-write; encrypted-media"
+  style="border-radius:8px;"></iframe>
+        </div>
+
+        <!-- ТРЕК 4 -->
+        <div class="track-card">
+          <img class="track-cover" src="https://pbs.twimg.com/media/HG6C_IdbMAAIgHK?format=webp&name=large" alt="Song Cover">
+          <div class="track-title">Where U At</div>
+          <div class="track-artist" style="font-size: 24px;">Yvnlazy</div>
+          <iframe
+  src="https://open.spotify.com/embed/track/05PnJz6lSEx9qsMNRSd64M"
+  width="100%" height="80" frameborder="0" loading="lazy"
+  allow="autoplay; clipboard-write; encrypted-media"
+  style="border-radius:8px;"></iframe>
+        </div>
+
+      </div>
+    </section>
+
+    <style>
+.mp-card{box-sizing:border-box;width:100%;max-width:340px;padding:20px;border-radius:20px;background:#644e83;color:#111;}
+.mp-tag{margin:10px;font-size:11px;letter-spacing:.20em;text-transform:uppercase;color:#060015}
+.mp-name{margin:30px 0 4px;font-size:30px;font-weight:900;line-height:1;text-transform:uppercase;letter-spacing:-.02em}
+.mp-year{margin:0;font-size:14px;color:#2a1724}
+.mp-year b{color:#111}
+.mp-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.mp-card.open .mp-more{grid-template-rows:1fr}
+.mp-more>div{overflow:hidden}
+.mp-more p{margin:14px 0 0;font-size:14px;line-height:1.6;color:#360a28}
+.mp-btn{display:flex;justify-content:space-between;width:100%;margin-top:20px;padding:13px 16px;border:0;border-radius:999px;background:#111;color:#3252b0;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.mp-btn:hover{background:#360a28}
+.mp-btn:focus-visible{outline:6px solid #4169e1;outline-offset:3px}
+</style>
+
+<article class="mp-card">
+  <p class="mp-tag">underground freshmans</p>
+  <h3 class="mp-name">morgueparty</h3>
+  <p class="mp-year">выстрелил в <b>2025-2026</b></p>
+  <div class="mp-more" id="mp-more">
+    <div>
+      <p>morgueparty — американский андерграунд-исполнитель, чей подъём пришёлся на 2025–2026 годы. Известность артисту принёс трек <b>«leaveamsg»</b>, ставший вирусным в социальных сетях и основой множества эдитов.</p>
+      <p>Музыкант дистанцируется от мейнстрима и не выступает на сцене, но сохраняет прочные связи в андерграунд-среде и участвует в совместных проектах. Его стиль объединяет меланхоличную эстетику с современными подходами к звуку.</p>
+    </div>
+  </div>
+  <button class="mp-btn" type="button" aria-expanded="false" aria-controls="mp-more"
+    onclick="const c=this.closest('.mp-card'),o=c.classList.toggle('open');this.setAttribute('aria-expanded',o);this.firstChild.textContent=o?'свернуть':'подшарить';this.lastChild.textContent=o?'↑':'→'"><span>подшарить</span><span aria-hidden="true">→</span></button>
+</article>
+
+<!-- ===== ФОРМА: начало ===== -->
+<style>
+  .contact-form { max-width: 480px; display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+  .contact-form label { display: flex; flex-direction: column; gap: 6px; color: var(--text-muted); font-weight: 600; }
+  .contact-form input {
+    padding: 12px 14px; background: #373746; border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px; color: var(--text-color); font-family: var(--font-main);
+    font-size: 1rem; outline: none; transition: border-color 0.2s;
+  }
+  .contact-form input:focus { border-color: var(--accent-color); }
+  .submit-btn {
+    padding: 12px 0; background: var(--accent-color); color: #000; border: none;
+    border-radius: 8px; cursor: pointer; font-family: var(--font-heading);
+    font-size: 0.9rem; text-transform: uppercase; transition: opacity 0.2s;
+  }
+  .submit-btn:hover { opacity: 0.85; }
+  .form-status { color: var(--accent-color); min-height: 1.4em; }
+</style>
+
+<section id="contact" style="margin-top: 60px;">
+  <h2 class="section-title">Связаться с нами</h2>
+
+  <form class="contact-form" id="contactForm">
+    <label>
+      Имя
+      <input type="text" name="name" placeholder="Твоё имя" required>
+    </label>
+    <label>
+      Email
+      <input type="email" name="email" placeholder="you@example.com" required>
+    </label>
+    <button type="submit" class="submit-btn">Отправить</button>
+    <p class="form-status" id="formStatus"></p>
+  </form>
+</section>
+
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = this.elements['name'].value;
+    document.getElementById('formStatus').textContent = 'Спасибо, ' + name + '! Данные отправлены.';
+    this.reset();
+  });
+</script>
+<!-- ===== ФОРМА: конец ===== -->
+
+  </main>
+
+  <!-- ПОДВАЛ (FOOTER) -->
+  <footer class="footer">
+    <p>&copy; 2026 UNDERGROUND VAULT.</p>
+    <p>Created For Real Underground Music Lovers.</p>
+    <p>seeyuh</p>
+  </footer>
+
+  <script>
+    let currentAudio = null;
+
+    function playAudio(url) {
+      if (currentAudio) {
+        currentAudio.pause();
+      }
+      currentAudio = new Audio(url);
+      currentAudio.play();
+    }
+  </script>
+<!-- Безопасная кнопка смены темы -->
+<button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">☀️</button>
+
+<style>
+    .theme-toggle {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background-color: #1e1e24;
+        border: 2px solid #33333d;
+        color: #fff;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        box-shadow: 0 4px 12px rgba(158, 158, 158, 0.2);
+        z-index: 9999;
+        transition: transform 0.3s ease;
+    }
+    .theme-toggle:hover {
+        transform: scale(1.1);
+    }
+    html[data-theme="blue-light"] body {
+        filter: brightness(0.95) hue-rotate(180deg);
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggleBtn = document.getElementById('themeToggle');
+        const htmlEl = document.documentElement;
+
+        if (localStorage.getItem('theme') === 'blue-light') {
+            htmlEl.setAttribute('data-theme', 'blue-light');
+            toggleBtn.textContent = '🌙';
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            const current = htmlEl.getAttribute('data-theme');
+            if (current === 'blue-light') {
+                htmlEl.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'dark');
+                toggleBtn.textContent = '☀️';
+            } else {
+                htmlEl.setAttribute('data-theme', 'blue-light');
+                localStorage.setItem('theme', 'blue-light');
+                toggleBtn.textContent = '🌙';
+            }
+        });
+    });
+</script>
+</body>
+</html>
